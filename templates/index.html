@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Password Strength Checker 🔐</h1>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Enter password">
+      <label class="show-pass">
+        <input type="checkbox" id="togglePassword"> <span>Show Password</span>
+      </label>
+    </div> 
+
+    <button class="generate" onclick="generatePassword()">Generate Password</button>
+    <button onclick="checkPassword()">Check</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById("togglePassword").addEventListener("change", function() {
+      let passwordField = document.getElementById("password");
+      if (this.checked) {
+        passwordField.type = "text";
+      } else {
+        passwordField.type = "password";
+      }
+    });
+
+    // Generate random strong password
+    function generatePassword() {
+      const length = 12; // default length
+      const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~";
+      let password = "";
+      for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * charset.length);
+        password += charset[randomIndex];
+      }
+      document.getElementById("password").value = password;
+      checkPassword(); // auto-check strength
+    }
+
+    // Check password strength
+    async function checkPassword() {
+      let password = document.getElementById("password").value;
+
+      // Make POST request to Flask backend /check
+      let response = await fetch("/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "password=" + encodeURIComponent(password)
+      });
+
+      let data = await response.json();
+      document.getElementById("result").innerHTML =
+        `<p><b>Strength:</b> <span class="verdict ${data.verdict.toLowerCase()}">${data.verdict}</span></p>
+         <ul>${data.feedback.map(f => `<li>${f}</li>`).join('')}</ul>`;
+    }
+  </script>
+</body>
+</html>

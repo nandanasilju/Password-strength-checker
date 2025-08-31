@@ -1,0 +1,141 @@
+body {
+  font-family: 'Courier New', monospace;
+  background: #0a0a0a;
+  color: #00ff66;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #00ff66;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 15px #00ff66;
+  text-align: center;
+  width: 350px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #00ff66;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 10px 0;
+}
+
+input[type="password"],
+input[type="text"] {
+  padding: 10px;
+  background: black !important;
+  color: #00ff66 !important;
+  border: 2px solid #00ff66 !important;
+  border-radius: 8px;
+  outline: none;
+  font-size: 16px;
+  width: 100%;
+  caret-color: #00ff66;
+}
+
+input::placeholder {
+  color: #00ff66a0;
+}
+
+/* Show password label */
+.show-pass {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-top: 6px;
+  cursor: pointer;
+  color: #00ff66;          
+  text-shadow: 0 0 5px #00ff66;
+}
+
+/* Custom checkbox */
+.show-pass input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #00ff66;
+  border-radius: 3px;
+  background: black;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  box-shadow: 0 0 3px #00ff66 inset;
+}
+
+.show-pass input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 5px #00ff66, 0 0 10px #00ff66 inset;
+}
+
+.show-pass input[type="checkbox"]:checked {
+  background: #00ff66;
+  box-shadow: 0 0 5px #00ff66, 0 0 10px #00ff66 inset;
+}
+
+.show-pass input[type="checkbox"]:checked::after {
+  content: "✔";
+  color: black;
+  font-size: 12px;
+  position: absolute;
+  top: -1px;
+  left: 2px;
+}
+
+/* Buttons */
+button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background: black;
+  border: 2px solid #00ff66;
+  color: #00ff66;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-shadow: 0 0 5px #00ff66;
+}
+
+button:hover {
+  background: #00ff66;
+  color: black;
+  box-shadow: 0 0 10px #00ff66, 0 0 20px #00ff66;
+}
+
+button.generate {
+  margin-bottom: 10px;
+}
+
+#result {
+  margin-top: 20px;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* Verdict colors */
+.verdict.weak {
+  color: red;
+  text-shadow: 0 0 5px red;
+}
+.verdict.medium {
+  color: orange;
+  text-shadow: 0 0 5px orange;
+}
+.verdict.strong {
+  color: #00ff66;
+  text-shadow: 0 0 5px #00ff66;
+}
